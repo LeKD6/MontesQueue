@@ -4,7 +4,7 @@ Run commands from the unpacked skill directory. The study owner needs Python 3.9
 
 ## Set up independent review
 
-Copy [the example plan](../examples/study.json). Replace its study/version, source text or neutral locators, field definitions, and assignments. Keys are stable IDs. Freeze the plan and document versions before distributing packets. For ordinal fields list levels from low to high. List only prespecified, same-direction numeric items under `scales`; reverse-score negatively worded items according to the codebook first. Omit scales when not applicable.
+Copy [the example plan](../examples/study.json). Replace its study/version, source text or neutral locators, field definitions, and assignments. Keys are stable IDs. Freeze the plan and document versions before distributing packets. For ordinal fields list levels from low to high.
 
 1. Run `python3 scripts/team.py init owner study.json` in a private folder. The destination must be new. Back up the owner folder using your institution's approved storage.
 2. Give each coder **only** their own JSON packet in `owner/packets/`, the approved source material, and the generated local coding app. Never distribute the owner folder. A packet contains no other coder's assignments, decisions, or model data. This is trusted offline exchange, not identity authentication or a multi-user server.
@@ -44,8 +44,7 @@ Run the import on the owner side, including when models finish before reviewers.
 | Did the team agree with partial overlap? | Krippendorff’s alpha by field, using nominal, ordinal or interval distances. Only units with two or more usable ratings contribute. |
 | How close were numeric ratings? | Mean absolute difference in the original units and two-way absolute agreement, single-rating ICC(A,1). For the full roster, ICC uses only units scored by every coder. It does not describe reliability of an averaged panel. |
 | How did the model compare? | Each model run versus each human, on their shared nonmissing units. This is agreement, not accuracy, unless there is a defensible independent reference. |
-| Do several items form a consistent scale? | Raw Cronbach’s alpha across the declared items, separately by human coder, using complete units. It is not a statistic for agreement between coders or proof of a single underlying construct. |
 
 Small samples, scarce labels, nonrandom overlap and correlated units limit interpretation. Unavailable coefficients stay unavailable; negative coefficients are retained. The dashboard provides descriptive point estimates, not publication-ready inference. For an inferential report, specify the sampling unit, target population and appropriate uncertainty calculation separately. For repeats within documents or people, do not treat rows as independent. For other ICC designs or multilabel, span, ranked-list or free-text tasks, specify and test a suitable comparison rather than coercing them into these defaults.
 
-Method references: [Krippendorff’s computation guide](https://repository.upenn.edu/server/api/core/bitstreams/0421f871-f005-4322-b06a-a66bec328e3b/content), [ICC definitions](https://pingouin-stats.org/generated/pingouin.intraclass_corr.html), [Cronbach’s alpha](https://pingouin-stats.org/generated/pingouin.cronbach_alpha.html).
+Method references: [Krippendorff’s computation guide](https://repository.upenn.edu/server/api/core/bitstreams/0421f871-f005-4322-b06a-a66bec328e3b/content), [ICC definitions](https://pingouin-stats.org/generated/pingouin.intraclass_corr.html).

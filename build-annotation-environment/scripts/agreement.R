@@ -4,7 +4,6 @@ read_input <- function(name) read.csv(file.path(folder, name), colClasses = "cha
                                       na.strings = NULL, check.names = FALSE)
 ratings <- read_input("ratings.csv")
 fields <- read_input("fields.csv")
-scales <- read_input("scales.csv")
 results <- list()
 add <- function(section, field, raters, statistic, units, estimate, detail = "") {
   results[[length(results) + 1L]] <<- data.frame(
@@ -112,17 +111,4 @@ for (field in unique(fields$field)) {
   }
 }
 
-# Items, not raters, form the scale. Never average across humans to fill gaps.
-for (scale in unique(scales$scale)) for (a in humans) {
-  items <- scales$field[scales$scale==scale]
-  d <- ratings[ratings$kind=="human" & ratings$actor==a & ratings$field %in% items,]
-  d$actor <- d$field
-  x <- field_matrix(d,items,unique(d$unit))
-  x <- x[complete.cases(x),,drop=FALSE]; storage.mode(x) <- "double"
-  k <- ncol(x); result <- NA_real_
-  if (nrow(x)>=2 && var(rowSums(x))>0)
-    result <- k/(k-1)*(1-sum(apply(x,2,var))/var(rowSums(x)))
-  add("Multi-item scales",scale,a,"Cronbach's alpha (raw)",nrow(x),result,
-      "Internal consistency across declared items, complete units only. Not coder agreement.")
-}
 write.csv(do.call(rbind,results),file.path(folder,"metrics.csv"),row.names=FALSE,na="")

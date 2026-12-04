@@ -17,7 +17,7 @@ Read the codebook, source-document examples, intended analysis, existing variabl
 
 Read [references/intake.md](references/intake.md) for the required intake. Ask only unanswered questions. Stop before building if a missing answer would change the unit, construct, evidence rule, assistance protocol, or export.
 
-Ask who will code independently, which units overlap, when the study closes, and whether model ratings already exist or will come from an API. Confirm each field's measurement level and any multi-item scale before looking at agreement. A single human coder is a valid design. Do not invent a second coder or present model agreement as human reliability.
+Ask who will code independently, which units overlap, when the study closes, and whether model ratings already exist or will come from an API. Confirm each field's measurement level before looking at agreement. A single human coder is a valid design. Do not invent a second coder or present model agreement as human reliability.
 
 ### 2. Confirm the specification
 

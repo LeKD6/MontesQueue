@@ -38,17 +38,17 @@ class StudyTests(unittest.TestCase):
                 ("binding","Cohen's kappa",0),("binding","Exact agreement (proportion)",.5),
                 ("binding","Krippendorff's alpha nominal",.125),("strength","Cohen's kappa (linear weights)",3/7),
                 ("strength","Krippendorff's alpha ordinal",.5625),("detail","ICC(A,1)",10/13),
-                ("detail","Mean absolute difference",1),("detail","Krippendorff's alpha interval",17/24),
-                ("illustrative-detail-scale","Cronbach's alpha (raw)",8/9)]:
+                ("detail","Mean absolute difference",1),("detail","Krippendorff's alpha interval",17/24)]:
             with self.subTest(s=s):
                 self.assertAlmostEqual(float(self.metric(f,s)["Estimate"]),target,places=5)
-        self.assertNotIn("Cronbach",str([r for r in self.rows() if r["Section"]=="Independent human ratings"]))
+        self.assertEqual(set(r["Section"] for r in self.rows()),
+                         {"Coverage","Model coverage","Independent human ratings","Human and model ratings"})
         self.assertIn("Synthetic demonstration",(self.root/"dashboard.html").read_text())
 
     def test_partial_three_coder_overlap_and_single_rater_unit(self):
         p = self.plan
         p["assignments"]={"A":["U1","U2","U3"],"B":["U1","U2"],"C":["U1","U4"]}
-        p["fields"]={"binding":p["fields"]["binding"]}; p["scales"]={}
+        p["fields"]={"binding":p["fields"]["binding"]}
         init(self.root,p)
         for who,values in [("C",["yes","yes"]),("B",["no","yes"]),("A",["no","yes",None])]:
             file = self.root/"packets"/(who+".json")
@@ -74,7 +74,6 @@ class StudyTests(unittest.TestCase):
             dump(file,p); ingest(self.root,file,"human")
         self.assertEqual(self.metric("binding","Cohen's kappa")["Estimate"],"Unavailable")
         self.assertEqual(self.metric("binding","Cohen's kappa")["N"],"0")
-        self.assertEqual(self.metric("illustrative-detail-scale","Cronbach's alpha (raw)")["Estimate"],"Unavailable")
         before=(self.root/"metrics.csv").read_bytes(); ingest(self.root,file,"human")
         self.assertEqual(before,(self.root/"metrics.csv").read_bytes())
         p["ratings"][0]["value"]="yes"; dump(file,p)

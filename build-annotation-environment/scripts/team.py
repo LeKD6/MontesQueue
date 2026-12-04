@@ -50,11 +50,6 @@ def check(study):
                 and set(units) <= study["units"].keys(), "Invalid or repeated assignment.")
     require(set.union(*(set(x) for x in study["assignments"].values())) == study["units"].keys(),
             "Every unit needs an assignment.")
-    for name, items in study.get("scales", {}).items():
-        slug(name)
-        require(len(items) >= 2 and len(set(items)) == len(items) and
-                all(study["fields"][f]["type"] == "numeric" for f in items),
-                "Declare separate numeric, already aligned items for each scale.")
 
 
 def dump(path, value):
@@ -177,7 +172,6 @@ def report(root):
             write_table(t/"fields.csv", ["field","type","level","rank"],
                         [(f,s["type"],v,i) for f,s in study["fields"].items()
                          for i,v in enumerate(s.get("levels",[""]),1)])
-            write_table(t/"scales.csv", ["scale","field"], [(s,f) for s,fs in study.get("scales",{}).items() for f in fs])
             subprocess.run(["Rscript","--vanilla",str(Path(__file__).with_name("agreement.R")),str(t)], check=True)
             with (t/"metrics.csv").open(encoding="utf8") as f:
                 metrics = list(csv.reader(f))
@@ -186,7 +180,7 @@ def report(root):
                 return "<table>" + "".join("<tr>"+"".join(f"<{tag}>{esc(v)}</{tag}>" for v in row)+"</tr>"
                                            for tag,row in [("th" if i==0 else "td",r) for i,r in enumerate(lines)])+"</table>"
             sections = []
-            for group in ["Independent human ratings","Human and model ratings","Multi-item scales","Coverage","Model coverage"]:
+            for group in ["Independent human ratings","Human and model ratings","Coverage","Model coverage"]:
                 entries = [r for r in metrics[1:] if r[0]==group]
                 if not entries:
                     continue

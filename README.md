@@ -2,7 +2,7 @@
 
 **Your codebook, turned into a working annotation tool.** Give a coding agent your codebook and a sample document. MontesQueue guides it through building a local interface where researchers can read the source, record a judgment and save the passage that supports it. Use it for a new study or to add independent review to a tool you already use.
 
-**[Download v1.0.0](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.0/montesqueue-1.0.0.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.0/sample-report.html)
+**[Download v1.0.1](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.1/montesqueue-1.0.1.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.1/sample-report.html)
 
 ### Bring it into your workflow
 
@@ -16,7 +16,7 @@ Use synthetic or cleared materials when working with a cloud-based coding agent.
 
 Each coder gets a separate packet and works without seeing anyone else’s answers. When the study owner imports the last completed packet, MontesQueue generates an HTML dashboard and a CSV of the results. Researchers can inspect specific disagreements, not just an overall score. Model ratings from existing API calls can be imported separately and compared with the original human judgments.
 
-The report chooses measures by field: exact agreement and Cohen’s kappa for categories, weighted kappa for ordered labels, and absolute-agreement ICC for numeric ratings. It also reports Krippendorff’s alpha where coders overlap. Cronbach’s alpha is available for prespecified multi-item scales, not as a measure of agreement between coders. [Team setup, API imports and interpretation](build-annotation-environment/references/team.md)
+The report chooses measures by field: exact agreement and Cohen’s kappa for categories, weighted kappa for ordered labels, and absolute-agreement ICC for numeric ratings. It also reports Krippendorff’s alpha where coders overlap. [Team setup, API imports and interpretation](build-annotation-environment/references/team.md)
 
 ### Try the four-document example
 
