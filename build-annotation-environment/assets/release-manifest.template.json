@@ -1,0 +1,24 @@
+{
+  "release_id": "TODO",
+  "created_at": "TODO",
+  "instrument_version": "TODO",
+  "codebook_version": "TODO",
+  "generator": {
+    "agent": "TODO",
+    "model": "TODO",
+    "prompt_or_skill_hash": "TODO",
+    "manual_interventions": []
+  },
+  "application": {
+    "bundle_hash": "TODO",
+    "dependencies": [],
+    "deployment": "device_local"
+  },
+  "tests": {
+    "suite_version": "TODO",
+    "passed": 0,
+    "failed": 0,
+    "results_path": "TODO"
+  },
+  "known_limitations": []
+}

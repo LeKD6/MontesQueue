@@ -1,0 +1,19 @@
+{
+  "study": "synthetic-policy-notices",
+  "version": "v1",
+  "synthetic": true,
+  "units": {
+    "U1": "Fictional notice: the office invites comments.",
+    "U2": "Fictional notice: the office suggests a quarterly review.",
+    "U3": "Fictional notice: the office orders a quarterly review.",
+    "U4": "Fictional notice: the office orders public quarterly reports."
+  },
+  "fields": {
+    "binding": {"type": "nominal", "levels": ["no", "yes"]},
+    "strength": {"type": "ordinal", "levels": ["none", "suggested", "required"]},
+    "detail": {"type": "numeric", "min": 0, "max": 10},
+    "specificity": {"type": "numeric", "min": 0, "max": 10}
+  },
+  "assignments": {"reader-A": ["U1","U2","U3","U4"], "reader-B": ["U1","U2","U3","U4"]},
+  "scales": {"illustrative-detail-scale": ["detail","specificity"]}
+}

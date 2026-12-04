@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "project": {
+    "id": "TODO",
+    "name": "TODO",
+    "construct": "TODO",
+    "intended_use": "TODO"
+  },
+  "documents": {
+    "eligible_types": [],
+    "excluded_types": [],
+    "unit_ladder": [],
+    "redistribution": "unknown"
+  },
+  "workflow": {
+    "production_strategy": "TODO",
+    "coder_roles": [],
+    "adjudication_rule": "TODO",
+    "assistance_modes": ["manual"]
+  },
+  "fields": [],
+  "evidence_rules": [],
+  "validation_rules": [],
+  "derived_quantities": [],
+  "exports": {
+    "decision_export": true,
+    "event_export": true,
+    "required_identifiers": []
+  },
+  "privacy": {
+    "deployment": "device_local",
+    "behavioral_logging": "substantive_events_only"
+  },
+  "acceptance": {
+    "clean_build_required": true,
+    "keyboard_operation_required": true,
+    "synthetic_demo_required": true
+  },
+  "open_questions": []
+}

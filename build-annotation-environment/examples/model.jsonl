@@ -1,0 +1,4 @@
+{"study":"synthetic-policy-notices","version":"v1","run":"demo-run","provider":"synthetic","model":"fixture-v1","prompt_version":"p1","request_id":"fake-01","unit":"U1","field":"binding","value":"no"}
+{"study":"synthetic-policy-notices","version":"v1","run":"demo-run","provider":"synthetic","model":"fixture-v1","prompt_version":"p1","request_id":"fake-02","unit":"U2","field":"binding","value":"yes"}
+{"study":"synthetic-policy-notices","version":"v1","run":"demo-run","provider":"synthetic","model":"fixture-v1","prompt_version":"p1","request_id":"fake-03","unit":"U3","field":"binding","value":"yes"}
+{"study":"synthetic-policy-notices","version":"v1","run":"demo-run","provider":"synthetic","model":"fixture-v1","prompt_version":"p1","request_id":"fake-04","unit":"U4","field":"binding","value":"no"}
