@@ -45,6 +45,8 @@ Read [references/contracts.md](references/contracts.md) for the minimum scientif
 
 Prefer a local-first application with device-local storage unless the confirmed workflow requires shared infrastructure. Keep the source document visually central. Build only the controls required by the construct and workflow.
 
+Review the interface as a first-time coder. Explain the study object, what counts as one judgment, what evidence to look for, and how record-level decisions feed into the final label. Test the reader on both a typical source and the longest or least structured one. For document-heavy or blinded studies, follow the [source-reader contract](references/contracts.md#source-reader-contract).
+
 Required defaults:
 
 - exact evidence capture linked to construct IDs;

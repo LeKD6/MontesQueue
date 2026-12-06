@@ -2,7 +2,7 @@
 
 **Your codebook, turned into a working annotation tool.** Give a coding agent your codebook and a sample document. MontesQueue guides it through building a local interface where researchers can read the source, record a judgment and save the passage that supports it. Use it for a new study or to add independent review to a tool you already use.
 
-**[Download v1.0.1](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.1/montesqueue-1.0.1.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.1/sample-report.html)
+**[Download v1.0.2](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.2/montesqueue-1.0.2.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.2/sample-report.html)
 
 ### Bring it into your workflow
 
