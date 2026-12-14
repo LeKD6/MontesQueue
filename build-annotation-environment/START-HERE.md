@@ -15,3 +15,5 @@ python3 examples/demo.py demo-owner
 ```
 
 Open `demo-owner/dashboard.html`. All calculations run locally. For your own data, see [team setup and API imports](references/team.md). Share individual packets with coders; keep study-owner files and reports private. The ZIP contains the builder, not a hosted service.
+
+**Continue on your phone.** Follow [phone setup](references/mobile.md) to try the four fictional notices, then connect a compatible coding app through Tailscale Serve. One reviewer can switch between devices without moving the study folder. The computer must stay awake and connected.

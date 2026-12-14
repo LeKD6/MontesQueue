@@ -72,6 +72,10 @@ Never describe an assisted human label as an independent reference annotation.
 
 For commit-then-reveal, create the independent return from the immutable pre-reveal snapshot, not from the most recent screen state. Only that snapshot may carry the packet stage `initial_independent`. Export assisted, revised, and adjudicated judgments separately.
 
+### Optional phone access for one reviewer
+
+When a researcher wants to switch between phone and desktop, follow [phone setup](references/mobile.md). Use the existing server and saved assignment where compatible. Check that the same answer and revision appear after switching devices. Preserve the blinding rules, exact evidence, exports and conflict handling. Test a narrow screen, connection loss and stale edits using fictional data. The optional bridge serves only a single reviewer’s app. Never expose an owner workspace or start sharing without authorization.
+
 ### Run a team study or bring in API ratings
 
 Follow [Team coding and agreement](references/team.md) for the working packet, import and automatic report tools. Connect the generated interface's final-submit/export action to its assigned packet, then import completed returns on the study owner's device. For simultaneous hosted coding, implement and test authenticated assignments separately. A profile switch is not access control. Keep adjudication and after-reveal edits out of the independent report. The report belongs to the owner, outside any reviewer bundle.

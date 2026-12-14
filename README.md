@@ -2,7 +2,13 @@
 
 **Your codebook, turned into a working annotation tool.** Give a coding agent your codebook and a sample document. MontesQueue guides it through building a local interface where researchers can read the source, record a judgment and save the passage that supports it. Use it for a new study or to add independent review to a tool you already use.
 
-**[Download v1.0.2](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.2/montesqueue-1.0.2.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.0.2/sample-report.html)
+**[Download v1.1.0](https://github.com/LeKD6/MontesQueue/releases/download/v1.1.0/montesqueue-1.1.0.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.1.0/sample-report.html)
+
+### Continue coding on your phone
+
+Save a decision at your desk and pick up the next passage on your phone. The optional [Tailscale bridge](build-annotation-environment/references/mobile.md) connects your phone’s browser to a compatible local app. Both devices use the same saved work. Your computer must stay awake and online.
+
+Try the [four fictional notices](build-annotation-environment/references/mobile.md#try-four-fictional-notices) before connecting your own study. The example needs Python 3.9 or later. For phone access, install Tailscale on both devices.
 
 ### Bring it into your workflow
 
@@ -29,6 +35,6 @@ python3 examples/demo.py demo-owner
 
 Open `demo-owner/dashboard.html`. The two coders and model run use fictional ratings. No key, account or network connection is needed. To run the checks, use `python3 examples/test_team.py` from the same folder.
 
-MontesQueue is a workflow and offline toolkit, not a hosted multi-user service. The name pairs Montesquieu with the queue of documents waiting to be coded.
+The core toolkit runs offline. Each coder can optionally connect their own devices. The name pairs Montesquieu with the queue of documents waiting to be coded.
 
 Code: [MIT](LICENSE). Documentation: [CC BY 4.0](LICENSE-DOCUMENTATION).
