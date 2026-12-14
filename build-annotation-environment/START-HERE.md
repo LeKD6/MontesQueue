@@ -1,19 +1,22 @@
-# MontesQueue
+# Start coding with MontesQueue
 
-Give your coding agent a codebook and an example document. This skill helps it build or adapt a local tool for recording judgments, saving evidence and comparing ratings. You decide what counts as evidence and whether coders may see suggestions.
+Unzip the release into a tools folder. Keep the entire `build-annotation-environment` folder intact. Open your project in a local coding agent and give it access to that folder. For an agent that supports installed skills, you can instead copy that folder into its skills directory. The installed name is `build-annotation-environment`.
 
-**Start a project.** Unzip the download into your working project. Open the project in Codex, Claude Code or another agent that can read local files. Paste this prompt:
+Paste this message, including the location of the toolkit if needed.
 
-> Read build-annotation-environment/SKILL.md. Help me turn my codebook into a local coding tool. Ask what I want to code, who will code it, and whether I have model ratings to compare. Show me the coding rules and a sample assignment before you build. Keep my data local and do not call an API.
+> Read build-annotation-environment/SKILL.md. Use the current project files and codebook to set up MontesQueue. Ask me about unresolved rules, who will code, how much overlap we want and whether I want phone access. Show one blank assignment. Once I confirm, prepare the folders, verify the setup and open my first assignment. Keep other ratings hidden and leave my answers blank.
 
-If you already have a coding app, add: “Keep my existing interface, IDs and saved work. Add independent coder packets and an agreement report.” Use a synthetic or cleared example if your agent sends file contents to a remote service; local storage alone does not make an agent confidential.
+If you already have an app or saved work, tell the agent which folder to resume. It should preserve your IDs and prior decisions. If you have no codebook yet, describe one decision and a close call. Ask the agent to draft the rules for your review before issuing work.
 
-**Try the report first.** Open `examples/sample-report.html` from the download. To reproduce it, run the following from the skill folder on a computer with Python 3.9+ and Rscript. The example uses four fictional notices, two human rating sets and one simulated API batch.
+**What you need.** Python 3.9+ runs the text reader. The owner needs base R with `Rscript` for reports. [Phone access](references/mobile.md) additionally requires Tailscale. The core tools work offline. A cloud agent may process files remotely, so use only materials cleared for that agent.
+
+**Try it first.** From the directory containing this file, run the following commands.
 
 ```sh
-python3 examples/demo.py demo-owner
+python3 scripts/prepare.py examples/plan.json --csv examples/notices.csv --create trial
+python3 trial/readers/reader-A/run.py --open
 ```
 
-Open `demo-owner/dashboard.html`. All calculations run locally. For your own data, see [team setup and API imports](references/team.md). Share individual packets with coders; keep study-owner files and reports private. The ZIP contains the builder, not a hosted service.
+The four notices are fictional. **Save draft** lets you revisit a decision. **Finish and continue** locks it. Run the second command again to resume. Open `examples/sample-report.html` for a separate example of a completed study.
 
-**Continue on your phone.** Follow [phone setup](references/mobile.md) to try the four fictional notices, then connect a compatible coding app through Tailscale Serve. One reviewer can switch between devices without moving the study folder. The computer must stay awake and connected.
+[Prepare your study and export decisions](references/reader.md) · [Team reports and model comparisons](references/team.md)

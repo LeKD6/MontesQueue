@@ -5,3 +5,9 @@ demo-owner/
 owner/
 *.sqlite*
 .env
+trial/
+readers/
+packet.json
+return.json
+history.json
+current.json

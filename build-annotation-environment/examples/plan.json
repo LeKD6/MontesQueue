@@ -1,0 +1,12 @@
+{
+  "study": "practice-notices", "version": "v1", "synthetic": true,
+  "assignments": {"reader-A": "*", "reader-B": ["U2", "U3"]},
+  "fields": {
+    "binding": {
+      "question": "Does the office require an action?",
+      "help": "Count an order or requirement. An invitation or suggestion alone does not count. Attach the wording that supports your choice.",
+      "type": "nominal", "levels": ["Yes", "No"],
+      "evidence": "required", "allow_missing": false
+    }
+  }
+}

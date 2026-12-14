@@ -1,40 +1,41 @@
 # MontesQueue
 
-**Your codebook, turned into a working annotation tool.** Give a coding agent your codebook and a sample document. MontesQueue guides it through building a local interface where researchers can read the source, record a judgment and save the passage that supports it. Use it for a new study or to add independent review to a tool you already use.
+Give your coding agent a project folder and a codebook. MontesQueue helps it identify what you want to measure, ask about unresolved choices and open your first blank assignment. You can code alone, share a subset of records with independent coders, or pick up where you left off on your phone.
 
-**[Download v1.1.0](https://github.com/LeKD6/MontesQueue/releases/download/v1.1.0/montesqueue-1.1.0.zip)** · [Getting started and starter prompt](build-annotation-environment/START-HERE.md) · [Download a sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.1.0/sample-report.html)
+## Start with one prompt
 
-### Continue coding on your phone
+Open the project in a coding agent that can read local files and run commands, such as Codex or Claude Code. Paste this message.
 
-Save a decision at your desk and pick up the next passage on your phone. The optional [Tailscale bridge](build-annotation-environment/references/mobile.md) connects your phone’s browser to a compatible local app. Both devices use the same saved work. Your computer must stay awake and online.
+```text
+Use MontesQueue at https://raw.githubusercontent.com/LeKD6/MontesQueue/main/SKILL.md to set up coding in this project. Read my codebook and project files first. Ask about anything still unclear, including whether I want multiple coders or phone access. Show me one unanswered task and who will code what. Once I confirm, set it up and open my queue. Keep model answers hidden and do not code for me.
+```
 
-Try the [four fictional notices](build-annotation-environment/references/mobile.md#try-four-fictional-notices) before connecting your own study. The example needs Python 3.9 or later. For phone access, install Tailscale on both devices.
+[Read SKILL.md](SKILL.md) · [Download the toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/montesqueue-1.2.0.zip) · [Use the download offline](build-annotation-environment/START-HERE.md) · [Sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/sample-report.html)
 
-### Bring it into your workflow
+If your assistant cannot open links, give it the downloaded folder and point it to `build-annotation-environment/SKILL.md`. A chat assistant without local file or command access can interview you and prepare a plan. Opening the app requires a computer with Python 3.9 or later. The app runs locally. Check which files your agent can send to its provider before granting access to research data. Use cleared or fictional examples for restricted projects.
 
-Unzip the download into your study folder. Open the folder in Codex, Claude Code or another file-aware coding agent, then paste:
+## What the researcher decides
 
-> Read build-annotation-environment/SKILL.md. Help me turn my codebook into a local coding tool. Ask what I’m coding, who will code it and whether I have model ratings to compare. Show me the rules and a sample assignment before building. Keep my study data local and do not call an API.
+Suppose the codebook describes a judgment for each notice but the spreadsheet has one row per paragraph. The agent should flag the difference and ask which unit to use. If you choose notices, it should show you a complete notice with the question, choices and evidence rule. You can correct the setup before anyone codes.
 
-Use synthetic or cleared materials when working with a cloud-based coding agent. The finished study can run locally; that does not make uploads to the agent private.
+- **One coder.** Save a draft, attach supporting text and resume the first unfinished decision. Finished answers lock. The [reader guide](build-annotation-environment/references/reader.md) covers source files, backups and exports.
+- **Several coders.** Choose whether everyone reads the same material, splits it or shares some records. Each coder receives a separate folder. The owner imports completed returns and gets an [agreement report](build-annotation-environment/references/team.md) when everyone finishes. Agreement requires overlap. Existing model ratings can be compared separately.
+- **Phone access.** The optional [Tailscale setup](build-annotation-environment/references/mobile.md) connects a coder’s phone to that coder’s computer. Keep the computer awake and online. Reload when switching devices.
 
-### What happens when coding ends?
+The included reader handles text with categorical, ordered or numeric responses. The agent can adapt an existing app or build a custom one for other designs, such as original PDF layouts or branching questions. Those builds need their own tests.
 
-Each coder gets a separate packet and works without seeing anyone else’s answers. When the study owner imports the last completed packet, MontesQueue generates an HTML dashboard and a CSV of the results. Researchers can inspect specific disagreements, not just an overall score. Model ratings from existing API calls can be imported separately and compared with the original human judgments.
+## Try it with fictional notices
 
-The report chooses measures by field: exact agreement and Cohen’s kappa for categories, weighted kappa for ordered labels, and absolute-agreement ICC for numeric ratings. It also reports Krippendorff’s alpha where coders overlap. [Team setup, API imports and interpretation](build-annotation-environment/references/team.md)
-
-### Try the four-document example
-
-With Python 3.9+ and base R (`Rscript`) installed, run these commands from the repository root:
+From the repository root or the unpacked download, run the following commands in a fresh location.
 
 ```sh
 cd build-annotation-environment
-python3 examples/demo.py demo-owner
+python3 scripts/prepare.py examples/plan.json --csv examples/notices.csv --create trial
+python3 trial/readers/reader-A/run.py --open
 ```
 
-Open `demo-owner/dashboard.html`. The two coders and model run use fictional ratings. No key, account or network connection is needed. To run the checks, use `python3 examples/test_team.py` from the same folder.
+Reader A gets four notices. Reader B gets two of those four. Use the last command again to resume. To try a finished report using fictional ratings, run `python3 examples/demo.py demo-owner` with base R (`Rscript`) installed and open `demo-owner/dashboard.html`. Run the checks with `python3 -B -m unittest discover -s examples`. No API key is needed.
 
-The core toolkit runs offline. Each coder can optionally connect their own devices. The name pairs Montesquieu with the queue of documents waiting to be coded.
+The name pairs Montesquieu with the queue of documents waiting to be coded.
 
-Code: [MIT](LICENSE). Documentation: [CC BY 4.0](LICENSE-DOCUMENTATION).
+[MIT code license](LICENSE) · [CC BY 4.0 documentation](LICENSE-DOCUMENTATION)

@@ -86,8 +86,15 @@ def record(db, study, kind, actor, row):
     value, missing = row["value"], row.get("missing", "")
     require(isinstance(missing, str) and (value is None) == bool(missing.strip()),
             "Supply a rating or an explicit reason it is missing, not both.")
+    spec = study["fields"][field]
+    if kind == "human" and "allow_missing" in spec:
+        require(value is not None or spec["allow_missing"], "Missing responses are disabled.")
+        quote = row.get("evidence", "")
+        require(isinstance(quote, str) and (not quote or
+                (quote.strip() and quote in study["units"][unit] and spec.get("evidence") != "none")),
+                "Check the supporting text against the assigned source.")
+        require(value is None or quote or spec.get("evidence") != "required", "Missing required evidence.")
     if value is not None:
-        spec = study["fields"][field]
         if spec["type"] == "numeric":
             require(type(value) in (float, int) and math.isfinite(value), "Expected a finite JSON number.")
             for bound, sign in [("min", 1), ("max", -1)]:

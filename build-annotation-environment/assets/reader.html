@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MontesQueue | Independent review</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:38rem;padding:1.2rem;margin:0 auto;background:#fbfaf6;color:#232721;font:1.05rem/1.5 system-ui}
+header,nav{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:.7rem 0;border-bottom:1px solid #c5c8c1}
+small,#status{font-size:.92rem}
+h1{font:normal 1.6rem Georgia,serif;margin:1.6rem 0 .4rem}
+blockquote{margin:1rem 0 1.5rem;padding:1rem;background:#fff;border-left:4px solid #285847;font:1.24rem/1.5 Georgia,serif}
+button,label{font:inherit;display:block;padding:.78rem;border:1px solid #adb7ae;border-radius:.5rem;background:white;color:inherit;cursor:pointer}
+button{min-height:48px}
+label{margin:.6rem 0}
+label:has(:checked){background:#e6f3ec;border-color:#245744}
+input{accent-color:#245744;width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:.55rem}
+fieldset{padding:0;border:none;margin:0}
+legend{font-weight:600;padding:0}
+button[type=submit]{background:#214f41;color:white;width:100%;margin:.5rem 0}
+button:disabled{opacity:.55;cursor:default}
+#status{min-height:1.5rem}
+body{max-width:72rem;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem}
+aside,fieldset{min-width:0}
+aside{padding-top:1rem}
+blockquote{white-space:pre-wrap;max-height:63vh;overflow:auto}
+textarea,input[type=number],select{font:inherit;width:100%;height:auto;margin:.35rem 0;padding:.6rem;border:1px solid #adb7ae;background:white;color:inherit;border-radius:.4rem}
+input[type=number]{margin:0}
+nav button{flex:1}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #266f90}
+#status{color:#214f41;font-weight:600}
+#status.alert{color:#8c3115}
+#sourceInfo{margin:.65rem 0}
+#evidenceBox button{display:inline-block;margin:0 .3rem .35rem 0}
+#save{margin-top:.6rem}
+#progress:focus{outline:none}
+#queue{width:auto;max-width:100%}
+@media(max-width:740px){main{display:block}body{padding:.85rem}blockquote{max-height:43vh;margin-bottom:.5rem}h1{margin-top:1rem}aside{padding-top:.4rem}}
+</style>
+<header><strong>MontesQueue</strong><small id="identity"></small></header>
+<main>
+<section>
+<h1 id="progress" tabindex="-1">Loading assignment…</h1>
+<div id="sourceInfo"></div>
+<blockquote id="source" tabindex="0" aria-label="Source text"></blockquote>
+<small id="hint">Select the words you want to attach, or paste them below.</small>
+</section>
+<aside>
+<form>
+<fieldset disabled>
+<legend id="question"></legend>
+<small id="guide"></small>
+<div id="choices"></div>
+<div id="missingBox"><label>If you cannot rate this item, explain why
+<textarea rows="2" id="missing"></textarea></label></div>
+<div id="evidenceBox">
+<label><span id="evidenceLabel">Evidence</span><textarea id="quote" rows="2"></textarea></label>
+<button type="button" id="attach">Attach selection</button>
+<button type="button" id="clear">Clear quote</button>
+</div>
+<button type="button" id="save">Save draft</button>
+<button type="submit">Finish and continue</button>
+<small>Finishing locks this decision. Save a draft if you may want to change it.</small>
+</fieldset>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<nav><button id="back" disabled>Previous</button><button id="reload">Reload</button><button id="next" disabled>Next</button></nav>
+<select id="queue" aria-label="Choose a decision" disabled></select>
+</aside>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), form=document.querySelector("form"), fields=form.querySelector("fieldset");
+let packet,index,dirty=false,saving=false,quoteStart=null,selection=null;
+const saved=i=>packet.saved[i];
+const nextOpen=()=>packet.order.findIndex((_,i)=>!saved(i)?.complete);
+const announce=(message,error=false)=>{el("status").textContent=message;el("status").classList.toggle("alert",error);};
+function busy(wait){
+  saving=wait;
+  fields.disabled=wait||!!saved(index)?.complete;
+  el("reload").disabled=el("queue").disabled=wait;
+  el("back").disabled=wait||index===0;
+  el("next").disabled=wait||index===packet.order.length-1;
+}
+const queueLabel=i=>(i+1)+" · "+(saved(i)?.complete?"Finished":saved(i)?"Draft":"Open");
+function changed(){dirty=true;announce("Unsaved changes.");}
+function show(i,message=""){
+  index=i;dirty=false;selection=null;
+  const [unit,key]=packet.order[i],spec=packet.fields[key], prior=saved(i);
+  const done=Object.values(packet.saved).filter(x=>x.complete).length;
+  el("progress").textContent="Decision "+(i+1)+" of "+packet.order.length;
+  el("sourceInfo").textContent=unit+" · "+done+" complete";
+  el("source").textContent=packet.units[unit];
+  el("question").textContent=spec.question;
+  el("guide").textContent=spec.help||"";
+  const choices=el("choices");choices.replaceChildren();
+  if(spec.type==="numeric"){
+    const input=document.createElement("input");
+    input.type="number";input.step="any";input.name="rating";
+    if(spec.min!=null)input.min=spec.min;
+    if(spec.max!=null)input.max=spec.max;
+    input.value=prior?.value??"";
+    const label=document.createElement("label");
+    label.textContent="Rating"+(spec.min!=null?" · minimum "+spec.min:"")+(spec.max!=null?" · maximum "+spec.max:"");
+    label.append(input);choices.append(label);
+  }else{
+    for(const value of spec.levels){
+      const label=document.createElement("label"),input=document.createElement("input");
+      input.type="radio";input.name="rating";input.value=value;input.checked=prior?.value===value;
+      label.append(input,document.createTextNode(value));choices.append(label);
+    }
+  }
+  el("missingBox").hidden=!spec.allow_missing;
+  el("missing").value=prior?.missing||"";
+  el("hint").hidden=el("evidenceBox").hidden=spec.evidence==="none";
+  el("evidenceLabel").textContent=spec.evidence==="required"?"Supporting words (required for a rating)":"Supporting words (optional)";
+  el("quote").value=prior?.evidence||"";quoteStart=prior?.start??null;
+  el("queue").value=String(index);
+  busy(false);
+  const status=prior?.complete?"Finished and locked.":prior?"Draft saved.":"";
+  announce(nextOpen()<0?"All decisions saved. Run python3 run.py --export in your reader folder on the computer.":message||status);
+  window.scrollTo(0,0);
+  el("progress").focus({preventScroll:true});
+}
+async function load(){
+  try{
+    const r=await fetch("/api/bootstrap",{cache:"no-store"});
+    if(!r.ok)throw Error();
+    packet=await r.json();
+    el("identity").textContent=(packet.practice?"Practice · ":"")+packet.study+" · "+packet.version+" · "+packet.coder;
+    packet.order.forEach((_,i)=>el("queue").add(new Option(queueLabel(i),String(i))));
+    show(Math.max(0,nextOpen()));
+  }catch{announce("Could not load the assignment. Check your connection and reload.",true);}
+}
+document.addEventListener("selectionchange",()=>{
+  const s=window.getSelection();
+  if(!s.rangeCount||s.isCollapsed)return;
+  const range=s.getRangeAt(0),src=el("source");
+  if(!src.contains(range.commonAncestorContainer))return;
+  const lead=range.cloneRange();lead.selectNodeContents(src);
+  lead.setEnd(range.startContainer,range.startOffset);
+  selection={text:range.toString(),start:Array.from(lead.toString()).length};
+});
+el("attach").onclick=()=>{
+  if(!selection||!selection.text.trim())return announce("Select words in the source first.",true);
+  el("quote").value=selection.text;quoteStart=selection.start;changed();
+};
+el("clear").onclick=()=>{el("quote").value="";selection=null;quoteStart=null;changed();};
+el("quote").oninput=()=>{quoteStart=null;};
+form.oninput=e=>{
+  if(e.target===el("missing")&&el("missing").value.trim()){
+    for(const x of document.querySelectorAll("[name=rating]")){
+      if(x.type==="radio")x.checked=false;else x.value="";
+    }
+  }else if(e.target.name==="rating")el("missing").value="";
+  changed();
+};
+const leave=()=>!dirty||confirm("Discard unsaved changes?");
+window.onbeforeunload=e=>{if(dirty||saving){e.preventDefault();e.returnValue="";}};
+el("reload").onclick=()=>{if(leave()){dirty=false;location.reload();}};
+el("back").onclick=()=>{if(leave())show(index-1);};
+el("next").onclick=()=>{if(leave())show(index+1);};
+el("queue").onchange=e=>{if(leave())show(Number(e.target.value));else e.target.value=String(index);};
+async function save(complete){
+  if(saving||saved(index)?.complete||!form.reportValidity())return;
+  const input=form.elements.rating;
+  const value=input.value===""?null:input.type==="number"?Number(input.value):input.value;
+  const data={index,complete,revision:saved(index)?.revision||0,value,missing:el("missing").value,
+              evidence:el("quote").value,start:quoteStart};
+  busy(true);announce("Saving…");
+  try{
+    const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json","X-Review-Token":packet.token},body:JSON.stringify(data)});
+    const result=await r.json();
+    if(!r.ok){announce(result.error||"Save failed. Reload to check your work.",true);return;}
+    packet.saved[index]=result; dirty=false;
+    el("queue").options[index].textContent=queueLabel(index);
+    show(complete&&nextOpen()>=0?nextOpen():index,complete?"Previous decision saved and locked.":"Draft saved.");
+  }catch{announce("Save unconfirmed. Keep this tab open and check your connection.",true);}
+  finally{busy(false);}
+}
+el("save").onclick=()=>save(false);
+form.onsubmit=e=>{e.preventDefault();save(true);};
+load();
+</script>
+</html>

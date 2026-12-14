@@ -1,38 +1,26 @@
-# Required intake
+# Interview the researcher
 
-Ask only questions not answered by the supplied materials.
+Use this as a decision guide. Skip settled choices. Lead with a concrete reading of the project, name the source of each important rule and explain disagreements before proposing a default.
 
-## Scientific object
+## A first exchange
 
-1. What construct will the application measure, and how will the output be used?
-2. What documents are eligible, and what documents are explicitly excluded?
-3. What is the annotation unit: document, section, passage, claim, table row, or another unit?
-4. Which judgments remain unresolved in the codebook?
+> The methods memo describes one decision per notice. Your spreadsheet has one row per paragraph. Which should a reader judge? I can show the surrounding paragraphs in either case.
+>
+> Will you code alone or with other readers? If several people are coding, should everyone review the same material, divide it up, or share a subset?
+>
+> Will you work only on a computer, or would you like to resume on a phone? Do you have existing model ratings to compare after human coding?
 
-## Instrument behavior
+Tailor the examples to the supplied files. A question like “Does the agency require a quarterly review?” is easier to evaluate than a field name like `binding_qtr`.
 
-5. Which response types and anchors are required?
-6. Which fields require exact documentary evidence?
-7. Which response combinations are impossible or require a warning?
-8. Which derived quantities are permitted, and which must remain outside the instrument?
+## Follow up only where needed
 
-## Human workflow
+- **Unit and sources.** What counts as one record? Which documents, rows or versions are eligible? Preserve the source order or follow the approved sampling plan. Resolve missing IDs, duplicate versions, OCR failures and ambiguous exclusions before assignment.
+- **Decision.** Establish the actual question, choices in order, bounds, examples of a close call, required evidence and what to do when information is insufficient. Distinguish a negative answer, an unfinished item and an allowed missing reason. Check skips, conditional rules and whether revisions or later adjudication are permitted.
+- **Independent readers.** Ask for pseudonymous reader IDs, the researcher’s role and a concrete overlap rule. If sampling, agree on the frame, count, seed, strata and treatment of previously seen material. Show actual shared counts before issuing. With no shared records, no human agreement can be estimated.
+- **Phone.** Confirm that the study permits access from a personal device. Explain the always-online computer requirement. Ask whether the researcher wants help connecting now or only instructions for later. Each reviewer connects only to their own computer and queue.
+- **Models.** Keep comparison files separate and sealed until the allowed stage. Ask about provider, budget and data permission only if new inference is requested. Clarify whether any suggestion can appear before a decision. Never infer consent to assistance from the presence of a prediction file.
+- **Handoff.** Identify required outputs, who can receive a packet, approved storage, access restrictions, and accessibility needs. A local app does not override restrictions on what a cloud agent may read.
 
-9. Who codes, reviews, and adjudicates records?
-10. Is coding a complete census, a reference sample, or a production sample?
-11. May coders revise submitted judgments? If so, what must remain immutable?
+## Before issuing
 
-## Run-time AI
-
-12. Is run-time AI prohibited, optional, or required?
-13. If enabled, when may the suggestion appear?
-14. What model, prompt, evidence, and uncertainty metadata must be stored?
-15. Which human judgments must remain independent of model output?
-
-## Data and release
-
-16. Must records remain on one device, or is shared access required?
-17. What imports, exports, source hashes, and version identifiers are required?
-18. Can source documents be redistributed? If not, what synthetic demonstration data are needed?
-19. What accessibility requirements apply?
-20. What tests must pass before data collection begins?
+Report the unit and its source, the question and anchors, evidence and missing rules, reader counts and overlap, phone selection, and when answers lock. Show one blank task. Ask for confirmation in one message. Once confirmed, proceed through launch. On a return visit, reuse the saved plan and ask only about genuine changes.

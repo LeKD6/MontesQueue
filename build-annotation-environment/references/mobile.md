@@ -4,6 +4,8 @@ Save a decision on your computer, open the same assignment on your phone, and re
 
 This optional setup connects one reviewer’s devices through [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve). The normal desktop and team workflows still run offline. Try the fictional notices first. Use study materials only if your research agreement allows remote access from both devices.
 
+**If you already have a [reader folder](reader.md)**, follow the device checks in step 1 below. In that folder, run `python3 run.py --open` instead of the practice app. In a second terminal in the same folder, run `python3 mobile.py --app-port PORT`, replacing PORT with the number printed by the reader. Follow steps 4 through 6 with the bridge’s address. Confirm the expected next decision without submitting test answers in a real study. Each coder connects to their own assignment on their own computer.
+
 ## Try four fictional notices
 
 You need Python 3.9 or later on the computer. Run the commands below from the folder containing `SKILL.md`. Keep each command running in its own terminal while you work.

@@ -1,4 +1,4 @@
 interface:
   display_name: "MontesQueue"
-  short_description: "Build a local coder and review agreement"
-  default_prompt: "Use $build-annotation-environment to turn my codebook into a tested local annotation application."
+  short_description: "Start coding from a project folder and codebook"
+  default_prompt: "Use $build-annotation-environment to inspect my project files, ask about coders and phone access, and open my first coding assignment."

@@ -2,6 +2,8 @@
 
 Run commands from the unpacked skill directory. The study owner needs Python 3.9+ and Rscript (base R only). Coders need only the local app generated from their codebook. To see the full cycle, run `python3 examples/demo.py demo-owner` in a fresh directory and open the resulting HTML report. No account, network connection or package installation is needed once Python and R are available.
 
+For a working text app, start with the [reader guide](reader.md). Its preparation step creates both the owner folder and separate reader apps. Skip the manual initialization below. Import each completed return into that same owner folder. Use the steps below when integrating another interface.
+
 ## Set up independent review
 
 Copy [the example plan](../examples/study.json). Replace its study/version, source text or neutral locators, field definitions, and assignments. Keys are stable IDs. Freeze the plan and document versions before distributing packets. For ordinal fields list levels from low to high.
