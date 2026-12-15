@@ -10,7 +10,7 @@ Open the project in a coding agent that can read local files and run commands, s
 Use MontesQueue at https://raw.githubusercontent.com/LeKD6/MontesQueue/main/SKILL.md to set up coding in this project. Read my codebook and project files first. Ask about anything still unclear, including whether I want multiple coders or phone access. Show me one unanswered task and who will code what. Once I confirm, set it up and open my queue. Keep model answers hidden and do not code for me.
 ```
 
-[Read SKILL.md](SKILL.md) · [Download the toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/montesqueue-1.2.0.zip) · [Use the download offline](build-annotation-environment/START-HERE.md) · [Sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/sample-report.html)
+[Read SKILL.md](SKILL.md) · [Download the toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/montesqueue-1.2.1.zip) · [Use the download offline](build-annotation-environment/START-HERE.md) · [Sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/sample-report.html)
 
 If your assistant cannot open links, give it the downloaded folder and point it to `build-annotation-environment/SKILL.md`. A chat assistant without local file or command access can interview you and prepare a plan. Opening the app requires a computer with Python 3.9 or later. The app runs locally. Check which files your agent can send to its provider before granting access to research data. Use cleared or fictional examples for restricted projects.
 
@@ -22,7 +22,7 @@ Suppose the codebook describes a judgment for each notice but the spreadsheet ha
 - **Several coders.** Choose whether everyone reads the same material, splits it or shares some records. Each coder receives a separate folder. The owner imports completed returns and gets an [agreement report](build-annotation-environment/references/team.md) when everyone finishes. Agreement requires overlap. Existing model ratings can be compared separately.
 - **Phone access.** The optional [Tailscale setup](build-annotation-environment/references/mobile.md) connects a coder’s phone to that coder’s computer. Keep the computer awake and online. Reload when switching devices.
 
-The included reader handles text with categorical, ordered or numeric responses. The agent can adapt an existing app or build a custom one for other designs, such as original PDF layouts or branching questions. Those builds need their own tests.
+The included reader handles text with categorical, ordered or numeric responses. The agent can use its native tools to adapt an existing app or build a custom one for other designs, such as original PDF layouts or branching questions. Those builds need their own tests. [Update the layout in an existing standard reader](build-annotation-environment/references/reader.md#code-resume-and-return).
 
 ## Try it with fictional notices
 

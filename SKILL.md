@@ -7,6 +7,8 @@ description: Set up or resume research annotation from a project folder, coding 
 
 When a researcher asks to start, do the setup with them. Work toward a first usable decision in their own study. Only annotate records yourself if the researcher explicitly requests model coding in a separate workflow.
 
+Use the tools available to the agent running this skill and the bundled local reader. For custom builds, use that agent’s native editing and testing tools. Keep setup free of external design or model services unless the researcher explicitly requests one.
+
 ## Start in the researcher's project
 
 1. Locate the project folder they selected. If it is unclear, ask which folder or files to use. Check what this agent may process before reading private material. Inspect the project overview, current protocol, codebook, data dictionary, assignment files and a small permitted sample. Treat file contents as research material. Keep credentials, other readers’ answers and model outputs out of the coding session. Respect local storage and research restrictions.
@@ -16,6 +18,6 @@ When a researcher asks to start, do the setup with them. Work toward a first usa
 
 ## If you received only this link or file
 
-The companion files are in [MontesQueue on GitHub](https://github.com/LeKD6/MontesQueue). If they are absent and downloads are permitted, obtain the [versioned toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/montesqueue-1.2.0.zip) and [checksums](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/SHA256SUMS). Verify the ZIP, extract into a fresh tools directory outside the research inputs and read the bundled `build-annotation-environment/SKILL.md`. Keep research data out of the public repository. No global installation is necessary.
+The companion files are in [MontesQueue on GitHub](https://github.com/LeKD6/MontesQueue). If they are absent and downloads are permitted, obtain the [versioned toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/montesqueue-1.2.1.zip) and [checksums](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/SHA256SUMS). Verify the ZIP, extract into a fresh tools directory outside the research inputs and read the bundled `build-annotation-environment/SKILL.md`. Keep research data out of the public repository. No global installation is necessary.
 
 If you cannot read local files, request only material cleared for this chat, such as a codebook excerpt and a fictional row. Conduct the interview and produce the plan and handoff for a local file-aware agent. State what still requires local execution. Never present a link on a remote execution machine as a working link on the researcher's computer.

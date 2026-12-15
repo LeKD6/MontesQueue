@@ -7,7 +7,9 @@ description: Use MontesQueue to turn existing research files into a working loca
 
 Act as the researcher’s setup partner. Do the work through opening a verified assignment when the environment allows it. Keep setup, human coding and model evaluation separate. A request to set up a study never authorizes you to fill in its decisions.
 
-Resolve scripts and references against this file’s directory. Use absolute paths for the project and private output when running commands. Keep the user’s folders separate from the toolkit. If you received only this file, obtain [the versioned bundle](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/montesqueue-1.2.0.zip) and compare its SHA-256 to [the release](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.0/SHA256SUMS) before extracting into a new directory. If the environment cannot run local commands, complete the interview and supply a portable plan and exact handoff. Explain which steps remain untested.
+Use the bundled reader and the current agent’s native editing, terminal and testing tools. Use the same tools for custom builds. Call an external design or model service only when the researcher explicitly requests it.
+
+Resolve scripts and references against this file’s directory. Use absolute paths for the project and private output when running commands. Keep the user’s folders separate from the toolkit. If you received only this file, obtain [the versioned bundle](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/montesqueue-1.2.1.zip) and compare its SHA-256 to [the release](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/SHA256SUMS) before extracting into a new directory. If the environment cannot run local commands, complete the interview and supply a portable plan and exact handoff. Explain which steps remain untested.
 
 ## 1. Read before asking
 
@@ -42,7 +44,7 @@ Copy [the instrument template](assets/instrument-spec.template.json) into privat
 
 Prefer a local-first application with device-local storage unless the confirmed workflow requires shared infrastructure. Keep the source document visually central. Build only the controls required by the construct and workflow.
 
-Review the interface as a first-time coder. Explain the study object, what counts as one judgment, what evidence to look for, and how record-level decisions feed into the final label. Test the reader on both a typical source and the longest or least structured one. For document-heavy or blinded studies, follow the [source-reader contract](references/contracts.md#source-reader-contract).
+Review the interface as a first-time coder. Explain the study object, what counts as one judgment, what evidence to look for, and how record-level decisions feed into the final label. Keep labeled Previous and Next controls visible while the source scrolls. Constrain document names and let search and page controls wrap before they clip. At desktop, embedded browser and phone widths, verify navigation, source switching, search and save controls wherever supported. Use the longest source title and filename and verify the actual buttons are reachable with a pointer and keyboard. For document-heavy or blinded studies, follow the [source-reader contract](references/contracts.md#source-reader-contract).
 
 Required defaults:
 
