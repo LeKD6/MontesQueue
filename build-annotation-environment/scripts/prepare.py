@@ -21,12 +21,52 @@ def unique(entries):
     return obj
 
 
-def prepare(path, source=None, id_col="id", text_col="text"):
+def document_rows(path, columns):
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        csv.field_size_limit(50_000_000)
+        rows = csv.DictReader(handle, strict=True)
+        names = rows.fieldnames or []
+        require(len(names) == len(set(names)) and set(columns) <= set(names),
+                "Check the document headings in " + path.name)
+        for row in rows:
+            require(None not in row and None not in row.values() and all(row[c].strip() for c in columns),
+                    "Empty or malformed document row in " + path.name + " at line " + str(rows.line_num))
+            yield row
+
+
+def assemble_documents(inventory, source, id_col, text_col):
+    """Join independent file and extract lists before creating any assignment."""
+    require(len({id_col, text_col, "document", "name"}) == 4, "Use distinct document columns.")
+    require(not inventory.samefile(source), "Use an independent inventory and a separate text CSV.")
+    expected, extracts = {}, {}
+    for path, column, target in [(inventory, "name", expected), (source, text_col, extracts)]:
+        for row in document_rows(path, [id_col, "document", column]):
+            key = row[id_col], row["document"]
+            require(key not in target, "Repeated document in " + path.name + ": " + repr(key))
+            target[key] = row[column]
+    for key in expected:
+        require(key in extracts, "Missing document text for " + repr(key))
+    for key in extracts:
+        require(key in expected, "Unexpected document text for " + repr(key))
+    parts, documents = {}, {}
+    for (unit, doc_id), name in expected.items():
+        body = extracts[unit, doc_id].replace("\r\n", "\n").replace("\r", "\n")
+        docs = documents.setdefault(unit, [])
+        start = docs[-1]["to"] + 2 if docs else 0
+        docs.append({"id": doc_id, "name": name, "from": start, "to": start + len(body)})
+        parts.setdefault(unit, []).append(body)
+    return {u: "\n\n".join(texts) for u, texts in parts.items()}, documents
+
+
+def prepare(path, source=None, id_col="id", text_col="text", documents=None):
     plan = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
     require(isinstance(plan, dict) and not set(plan) - {
         "study", "version", "fields", "units", "assignments", "synthetic"
     }, "Use only the documented plan keys. Leave model results and owner notes separate.")
-    if source:
+    if documents:
+        require(source and "units" not in plan, "Use --documents with --csv and no inline units.")
+        plan["units"], plan["documents"] = assemble_documents(documents, source, id_col, text_col)
+    elif source:
         require("units" not in plan and id_col != text_col, "Use either inline units or distinct CSV columns.")
         plan["units"] = {}
         with source.open(encoding="utf-8-sig", newline="") as handle:
@@ -35,6 +75,8 @@ def prepare(path, source=None, id_col="id", text_col="text"):
             names = rows.fieldnames or []
             require(len(names) == len(set(names)) and {id_col,text_col} <= set(names),
                     "Check for missing or duplicate CSV headings.")
+            require("document" not in names or "document" in (id_col, text_col),
+                    "A document column needs --documents with a separate source inventory.")
             for r in rows:
                 require(None not in r and None not in r.values(), "CSV row width mismatch.")
                 require(r[id_col] not in plan["units"], "Duplicate CSV unit ID.")
@@ -88,11 +130,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("--csv", type=Path)
+    parser.add_argument("--documents", type=Path, help="Independent inventory CSV with unit ID, document and name.")
     parser.add_argument("--id-column", default="id")
     parser.add_argument("--text-column", default="text")
     parser.add_argument("--create", type=Path, help="Issue into a NEW directory. Omit for read-only preview.")
     args = parser.parse_args()
-    plan = prepare(args.plan, args.csv, args.id_column, args.text_column)
+    plan = prepare(args.plan, args.csv, args.id_column, args.text_column, args.documents)
+    if args.documents:
+        print(sum(map(len, plan["documents"].values())), "documents matched to the inventory")
     people = plan["assignments"]
     counts = Counter(u for ids in people.values() for u in ids)
     print(f'{plan["study"]} ({plan["version"]}) | {len(counts)} units | {len(plan["fields"])} fields')

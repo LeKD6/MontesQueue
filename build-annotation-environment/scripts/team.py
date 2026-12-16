@@ -72,6 +72,7 @@ def init(root, study):
     for coder, units in study["assignments"].items():
         dump(packets / (coder + ".json"), {
             "study": study["study"], "version": study["version"], "coder": coder, "stage": "initial_independent",
+            **({"documents": {u: study["documents"][u] for u in units}} if "documents" in study else {}),
             "fields": study["fields"], "units": {u: study["units"][u] for u in units},
             "ratings": [{"unit": u, "field": f, "value": None, "missing": "", "evidence": ""}
                         for u in units for f in study["fields"]]})
@@ -122,6 +123,9 @@ def ingest(root, path, kind):
             units = study["assignments"][actor]
             require(packet["fields"] == study["fields"] and packet["units"] == {u:study["units"][u] for u in units},
                     "Packet differs from its issued sources or codebook.")
+            if "documents" in study:
+                require(packet.get("documents") == {u: study["documents"][u] for u in units},
+                        "Document list differs from the assignment.")
             rows = packet["ratings"]
             expected = {(u,f) for u in units for f in study["fields"]}
             require(len(rows) == len(expected) and {(r["unit"],r["field"]) for r in rows} == expected,

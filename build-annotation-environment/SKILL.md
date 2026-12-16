@@ -9,7 +9,7 @@ Act as the researcher’s setup partner. Do the work through opening a verified 
 
 Use the bundled reader and the current agent’s native editing, terminal and testing tools. Use the same tools for custom builds. Call an external design or model service only when the researcher explicitly requests it.
 
-Resolve scripts and references against this file’s directory. Use absolute paths for the project and private output when running commands. Keep the user’s folders separate from the toolkit. If you received only this file, obtain [the versioned bundle](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/montesqueue-1.2.1.zip) and compare its SHA-256 to [the release](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/SHA256SUMS) before extracting into a new directory. If the environment cannot run local commands, complete the interview and supply a portable plan and exact handoff. Explain which steps remain untested.
+Resolve scripts and references against this file’s directory. Use absolute paths for the project and private output when running commands. Keep the user’s folders separate from the toolkit. If you received only this file, obtain [the versioned bundle](https://github.com/LeKD6/MontesQueue/releases/download/v1.3.0/montesqueue-1.3.0.zip) and compare its SHA-256 to [the release](https://github.com/LeKD6/MontesQueue/releases/download/v1.3.0/SHA256SUMS) before extracting into a new directory. If the environment cannot run local commands, complete the interview and supply a portable plan and exact handoff. Explain which steps remain untested.
 
 ## 1. Read before asking
 
@@ -28,6 +28,10 @@ Use [the interview guide](references/intake.md). Begin with what the files estab
 
 Ask follow-ups only when they change the setup. Show one neutral, unanswered example with the question, options, evidence rule and assignment counts. Confirm the interpretation before issuing real assignments. Preserve prior decisions. Do not ask the researcher to write configuration files or perform setup you can perform.
 
+For document sets, start with the complete authorized archive and any independent attachment lists. Check for amendments, exhibits, separately supplied files, and members of ZIP archives. A filtered analysis table or preferred file cannot establish completeness. Record exact duplicates and exclusions privately. Keep supporting and later materials visibly attributed when permitted. A rule about what can support a judgment does not by itself limit what the reader can see. Respect blinding and access restrictions.
+
+Use the ready reader's `--documents` inventory with a separate `--csv` of extracts for these units. For custom readers, compare the expected and displayed file IDs per unit, check original and text hashes and open each document. Stop on unexplained differences. Resolve missing extracts or report the gap and agree on handling before issuing an incomplete assignment.
+
 ## 3. Choose the shortest working route
 
 **Existing app or data.** Preserve the project’s source files, IDs, approved codebook, saved judgments, exports and blinding. Match the existing save contract. Do not silently convert completed work to empty packets. For an issued reader folder, run its own `run.py --open`. For custom tools, verify the existing run path and add only requested capabilities.
@@ -43,6 +47,8 @@ Ask follow-ups only when they change the setup. Show one neutral, unanswered exa
 Copy [the instrument template](assets/instrument-spec.template.json) into private project storage. Complete it from the approved answers and run `python3 scripts/validate_spec.py PATH`. Resolve material open questions before collecting data. Use [the acceptance matrix](assets/acceptance-matrix.template.csv) to link each rule to a control, validation, stored field, export and test. Apply the [contracts](references/contracts.md) for evidence, provenance, accessibility and blinding.
 
 Prefer a local-first application with device-local storage unless the confirmed workflow requires shared infrastructure. Keep the source document visually central. Build only the controls required by the construct and workflow.
+
+For a multi-document unit, reconcile the reader's inventory against the authoritative attachment list when available. Include every in-scope source file, retaining one reader entry for byte-identical copies and recording missing or unreadable files in the private inventory. Validate source switching for each added attachment. Let a designated scope or problem statement open by default when requested, and open previously saved evidence in its original document. If adding sources to an issued packet, version the addition and verify that existing source IDs, evidence offsets and saved revisions still resolve.
 
 Review the interface as a first-time coder. Explain the study object, what counts as one judgment, what evidence to look for, and how record-level decisions feed into the final label. Keep labeled Previous and Next controls visible while the source scrolls. Constrain document names and let search and page controls wrap before they clip. At desktop, embedded browser and phone widths, verify navigation, source switching, search and save controls wherever supported. Use the longest source title and filename and verify the actual buttons are reachable with a pointer and keyboard. For document-heavy or blinded studies, follow the [source-reader contract](references/contracts.md#source-reader-contract).
 

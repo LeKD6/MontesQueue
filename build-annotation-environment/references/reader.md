@@ -17,6 +17,23 @@ Use this route for an independent decision on each question for each assigned te
 - Set `allow_missing` explicitly for every field. When true, a reader can give a reason instead of a value. Set `evidence` to `none`, `optional` or `required`. The last requires one exact source excerpt for each nonmissing answer. When words recur, select the intended occurrence. Reviewers still judge whether the words support the answer.
 - Supply `--csv` and column names as below, or supply one `units` object in the plan mapping unit IDs to source strings. Without column flags the headings are `id` and `text`. Only the chosen columns enter packets. Do not embed links that require sharing a private owner directory.
 
+## Several documents per unit
+
+Start with a file list independent of the extraction process. Match the source package against the archive, expand archives safely and record any unavailable files. Keep one copy of each byte-identical original per unit and retain a private list of aliases. Keep different versions separate even when their titles or extracted texts match. Use the approved visibility rules and remove identifying or blinded material before preparing either file.
+
+- In [documents.csv](../examples/documents.csv), list every expected document in reading order. Use `id` for the decision unit, `document` for a stable file ID within it, and `name` for the neutral label the reader sees. Put the preferred document first.
+- In [extracts.csv](../examples/extracts.csv), supply `id`, `document` and the complete readable `text`. The reader joins on both IDs. The preview rejects missing, extra, empty or repeated entries. Review extraction quality separately. A file omitted from both lists cannot be detected by the join.
+
+```sh
+python3 scripts/prepare.py examples/plan.json --documents examples/documents.csv --csv examples/extracts.csv
+python3 scripts/prepare.py examples/plan.json --documents examples/documents.csv --csv examples/extracts.csv --create multi
+python3 multi/readers/reader-A/run.py --open
+```
+
+Reader A gets five documents across three decisions. Use the source menu to switch documents. Saving an excerpt links it to that file, which opens when you revisit the decision. The private history and current exports include the document ID and positions within the document. Positions count Unicode code points after normalizing line endings to LF. Each unit joins its texts with two newlines. A passage must stay within a single document.
+
+The multi-document route requires a matching server and template. Preserve issued studies and their original packets. For a source correction, version the packet, preserve decisions, and verify every saved passage against the original text and position before switching. A template replacement alone cannot recover omitted sources.
+
 ## Preview and issue
 
 ```sh

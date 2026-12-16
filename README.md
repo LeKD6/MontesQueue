@@ -10,7 +10,7 @@ Open the project in a coding agent that can read local files and run commands, s
 Use MontesQueue at https://raw.githubusercontent.com/LeKD6/MontesQueue/main/SKILL.md to set up coding in this project. Read my codebook and project files first. Ask about anything still unclear, including whether I want multiple coders or phone access. Show me one unanswered task and who will code what. Once I confirm, set it up and open my queue. Keep model answers hidden and do not code for me.
 ```
 
-[Read SKILL.md](SKILL.md) · [Download the toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/montesqueue-1.2.1.zip) · [Use the download offline](build-annotation-environment/START-HERE.md) · [Sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.2.1/sample-report.html)
+[Read SKILL.md](SKILL.md) · [Download the toolkit](https://github.com/LeKD6/MontesQueue/releases/download/v1.3.0/montesqueue-1.3.0.zip) · [Use the download offline](build-annotation-environment/START-HERE.md) · [Sample agreement report](https://github.com/LeKD6/MontesQueue/releases/download/v1.3.0/sample-report.html)
 
 If your assistant cannot open links, give it the downloaded folder and point it to `build-annotation-environment/SKILL.md`. A chat assistant without local file or command access can interview you and prepare a plan. Opening the app requires a computer with Python 3.9 or later. The app runs locally. Check which files your agent can send to its provider before granting access to research data. Use cleared or fictional examples for restricted projects.
 
@@ -18,6 +18,7 @@ If your assistant cannot open links, give it the downloaded folder and point it 
 
 Suppose the codebook describes a judgment for each notice but the spreadsheet has one row per paragraph. The agent should flag the difference and ask which unit to use. If you choose notices, it should show you a complete notice with the question, choices and evidence rule. You can correct the setup before anyone codes.
 
+- **Several files per decision.** [Match the attachment list to the extracted texts](build-annotation-environment/references/reader.md#several-documents-per-unit). Switch between files without changing the decision. Missing files stop setup before coding begins.
 - **One coder.** Save a draft, attach supporting text and resume the first unfinished decision. Finished answers lock. The [reader guide](build-annotation-environment/references/reader.md) covers source files, backups and exports.
 - **Several coders.** Choose whether everyone reads the same material, splits it or shares some records. Each coder receives a separate folder. The owner imports completed returns and gets an [agreement report](build-annotation-environment/references/team.md) when everyone finishes. Agreement requires overlap. Existing model ratings can be compared separately.
 - **Phone access.** The optional [Tailscale setup](build-annotation-environment/references/mobile.md) connects a coder’s phone to that coder’s computer. Keep the computer awake and online. Reload when switching devices.

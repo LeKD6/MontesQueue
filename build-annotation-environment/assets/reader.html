@@ -53,6 +53,7 @@ nav button{padding-inline:.3rem;text-align:center}
 <section>
 <h1 id="progress" tabindex="-1">Loading assignment…</h1>
 <div id="sourceInfo"></div>
+<select id="document" aria-label="Source document" hidden></select>
 <blockquote id="source" tabindex="0" aria-label="Source text"></blockquote>
 <small id="hint">Select the words you want to attach, or paste them below.</small>
 </section>
@@ -85,7 +86,7 @@ const saved=i=>packet.saved[i];
 const nextOpen=()=>packet.order.findIndex((_,i)=>!saved(i)?.complete);
 const announce=(message,error=false)=>{el("status").textContent=message;el("status").classList.toggle("alert",error);};
 function busy(wait){
-  saving=wait;
+  saving=wait;el("document").disabled=wait;
   fields.disabled=wait||!!saved(index)?.complete;
   el("reload").disabled=el("queue").disabled=wait;
   el("back").disabled=wait||index===0;
@@ -93,13 +94,28 @@ function busy(wait){
 }
 const queueLabel=i=>(i+1)+" · "+(saved(i)?.complete?"Finished":saved(i)?"Draft":"Open");
 function changed(){dirty=true;announce("Unsaved changes.");}
+let docStart=0;
+function openDocument(){
+  selection=null;
+  const unit=packet.order[index][0],body=packet.units[unit];
+  const doc=packet.documents?.[unit]?.[el("document").selectedIndex];
+  docStart=doc?.from??0;
+  el("source").textContent=doc?Array.from(body).slice(doc.from,doc.to).join(""):body;
+  el("source").scrollTop=0;
+}
+el("document").onchange=openDocument;
 function show(i,message=""){
   index=i;dirty=false;selection=null;
   const [unit,key]=packet.order[i],spec=packet.fields[key], prior=saved(i);
   const done=Object.values(packet.saved).filter(x=>x.complete).length;
   el("progress").textContent="Decision "+(i+1)+" of "+packet.order.length;
   el("sourceInfo").textContent=unit+" · "+done+" complete";
-  el("source").textContent=packet.units[unit];
+  const docs=packet.documents?.[unit]||[], picker=el("document");
+  picker.replaceChildren();
+  docs.forEach((d,j)=>picker.add(new Option((j+1)+" of "+docs.length+" · "+d.name,d.id)));
+  picker.hidden=!docs.length;
+  if(prior?.document)picker.value=prior.document;
+  openDocument();
   el("question").textContent=spec.question;
   el("guide").textContent=spec.help||"";
   const choices=el("choices");choices.replaceChildren();
@@ -148,7 +164,7 @@ document.addEventListener("selectionchange",()=>{
   if(!src.contains(range.commonAncestorContainer))return;
   const lead=range.cloneRange();lead.selectNodeContents(src);
   lead.setEnd(range.startContainer,range.startOffset);
-  selection={text:range.toString(),start:Array.from(lead.toString()).length};
+  selection={text:range.toString(),start:docStart+Array.from(lead.toString()).length};
 });
 el("attach").onclick=()=>{
   if(!selection||!selection.text.trim())return announce("Select words in the source first.",true);
@@ -174,6 +190,12 @@ async function save(complete){
   if(saving||saved(index)?.complete||!form.reportValidity())return;
   const input=form.elements.rating;
   const value=input.value===""?null:input.type==="number"?Number(input.value):input.value;
+  const q=el("quote").value;
+  if(q && quoteStart===null && !el("document").hidden){
+    const body=el("source").textContent, at=body.indexOf(q);
+    if(at<0 || at!==body.lastIndexOf(q))return announce("Select the specific passage in the open document.",true);
+    quoteStart=docStart+Array.from(body.slice(0,at)).length;
+  }
   const data={index,complete,revision:saved(index)?.revision||0,value,missing:el("missing").value,
               evidence:el("quote").value,start:quoteStart};
   busy(true);announce("Saving…");

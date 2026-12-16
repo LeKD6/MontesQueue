@@ -14,7 +14,7 @@ import sys
 import webbrowser
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 def require(ok, why):
@@ -32,6 +32,18 @@ class Study:
         require(self.keys == [(u,f) for u in packet["units"] for f in packet["fields"]]
                 and all(r == dict(unit=u,field=f,value=None,missing="",evidence="")
                         for (u,f),r in zip(self.keys,packet["ratings"])), "Use the blank issued packet.")
+        self.documents = packet.get("documents", {})
+        if "documents" in packet:
+            require(self.documents.keys() == packet["units"].keys(), "Incomplete source list.")
+            for unit, docs in self.documents.items():
+                body = packet["units"][unit]
+                pos, seen = 0, set()
+                for d in docs:
+                    require(d["id"] not in seen and d["from"] == pos and pos < d["to"] <= len(body)
+                            and body[pos:d["to"]].strip(), "Invalid source document.")
+                    seen.add(d["id"])
+                    pos = d["to"] + 2
+                require(docs and pos == len(body) + 2, "Incomplete source text.")
         self.digest = hashlib.sha256(raw).hexdigest()
         self.session = secrets.token_hex(12)
         self.token = secrets.token_urlsafe(32)
@@ -52,7 +64,7 @@ class Study:
 
     def bootstrap(self):
         _, current = self.state()
-        return dict(token=self.token, practice=(self.folder/"PRACTICE").exists(),
+        return dict(token=self.token, documents=self.documents, practice=(self.folder/"PRACTICE").exists(),
                     study=self.packet["study"], version=self.packet["version"], coder=self.packet["coder"],
                     fields=self.packet["fields"], units=self.packet["units"], order=self.keys, saved=current)
 
@@ -88,6 +100,10 @@ class Study:
         event = dict(index=i,unit=unit,field=field,revision=rev+1,complete=done,value=value,
                      missing=reason,evidence=quote,start=start,end=None if start is None else start+len(quote),
                      session=self.session,saved=datetime.now(timezone.utc).isoformat())
+        if quote and self.documents:
+            doc = next((d for d in self.documents[unit] if d["from"] <= start and event["end"] <= d["to"]), None)
+            require(doc, "Choose one excerpt from a single document.")
+            event.update(document=doc["id"], document_start=start-doc["from"], document_end=event["end"]-doc["from"])
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             previous=db.execute("SELECT revision,body FROM events WHERE idx=? ORDER BY revision DESC LIMIT 1",(i,)).fetchone()
